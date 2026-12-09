@@ -1,6 +1,22 @@
 (() => {
+  const announcement = 'This feature is not available in this version.';
+  const status = document.getElementById('placeholder-status');
   let toast = null;
   let dismissTimer = null;
+  let announcementTimer = null;
+  let triggerButton = null;
+
+  const removeToast = () => {
+    window.clearTimeout(dismissTimer);
+    if (!toast) return;
+
+    const hadDismissFocus = document.activeElement === toast.querySelector('.placeholder-toast__dismiss');
+    toast.remove();
+    toast = null;
+
+    if (hadDismissFocus && triggerButton?.isConnected) triggerButton.focus();
+    triggerButton = null;
+  };
 
   document.addEventListener('click', (event) => {
     const button = event.target instanceof Element
@@ -9,33 +25,31 @@
 
     if (!button) return;
 
-    window.clearTimeout(dismissTimer);
-    toast?.remove();
+    removeToast();
+    triggerButton = button;
 
     toast = document.createElement('div');
     toast.className = 'placeholder-toast';
 
     const message = document.createElement('span');
-    message.setAttribute('role', 'status');
-    message.setAttribute('aria-live', 'polite');
-    message.textContent = 'This feature is not available in this version.';
+    message.textContent = announcement;
 
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
     dismiss.className = 'placeholder-toast__dismiss';
     dismiss.setAttribute('aria-label', 'Dismiss notification');
     dismiss.textContent = '×';
-    dismiss.addEventListener('click', () => {
-      window.clearTimeout(dismissTimer);
-      toast?.remove();
-      toast = null;
-    });
+    dismiss.addEventListener('click', removeToast);
 
     toast.append(message, dismiss);
     document.body.append(toast);
-    dismissTimer = window.setTimeout(() => {
-      toast?.remove();
-      toast = null;
-    }, 3000);
+    if (event.detail === 0) dismiss.focus();
+
+    window.clearTimeout(announcementTimer);
+    status.textContent = '';
+    announcementTimer = window.setTimeout(() => {
+      status.textContent = announcement;
+    }, 50);
+    dismissTimer = window.setTimeout(removeToast, 3000);
   });
 })();

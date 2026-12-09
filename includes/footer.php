@@ -8,6 +8,7 @@
             <button type="button" data-placeholder-action>Privacy Policy</button>
         </nav>
     </div>
+    <div id="placeholder-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </footer>
 </body>
 </html>
