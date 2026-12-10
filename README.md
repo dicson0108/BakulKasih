@@ -6,11 +6,11 @@ Bakul Kasih lets clients check food pantry stock and request an item for pickup.
 
 1. Copy the BakulKasih project folder to `C:\xampp\htdocs\BakulKasih`. This is the copy Apache serves, separate from the source checkout. Check that `index.php`, `database.sql`, `includes` and `assets` sit directly inside that folder.
 2. Open the XAMPP Control Panel and click **Start** beside **Apache** and **MySQL**. Wait for both services to show as running.
-3. Open [phpMyAdmin](http://localhost/phpmyadmin/), select **Import**, choose `C:\xampp\htdocs\BakulKasih\database.sql` and click **Import** (or **Go**). The script creates the `bakul_kasih` database and seeds five food items.
+3. **Reset warning.** Reimporting `database.sql` drops both `client_requests` and `food_items` in `bakul_kasih`. It removes every saved request and resets all stock to the sample quantities. Export any records you need to keep before importing.
+
+   Open [phpMyAdmin](http://localhost/phpmyadmin/), select **Import**, choose `C:\xampp\htdocs\BakulKasih\database.sql` and click **Import** (or **Go**). The script creates the `bakul_kasih` database and seeds five food items.
 4. The served copy of `includes\config.php` uses MySQL at `127.0.0.1`, user `root` and an empty password. If your XAMPP MySQL credentials differ, edit `DB_USER` and `DB_PASSWORD` in that file.
 5. Open [Bakul Kasih](http://localhost/BakulKasih/). For the local admin demo, sign in with username `pantry_admin` and password `help2026`.
-
-**Reset warning.** Reimporting `database.sql` drops both `client_requests` and `food_items` in `bakul_kasih`. It removes every saved request and resets all stock to the sample quantities. Export any records you need to keep before importing.
 
 ## Pages and inventory feed
 
