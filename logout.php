@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// POST-only logout avoids ending a session through a link or page prefetch.
 require_once __DIR__ . '/includes/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

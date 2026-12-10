@@ -1,0 +1,4 @@
+# Keep repository files and source-only documents out of the served site.
+RewriteEngine On
+RewriteRule (^|/)\. - [F]
+RewriteRule \.(md|sql)$ - [F,NC]

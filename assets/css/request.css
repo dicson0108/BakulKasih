@@ -1,3 +1,4 @@
+/* Request-only feedback and action spacing; common fields use style.css. */
 .request-card__feedback {
   margin-bottom: 16px;
 }

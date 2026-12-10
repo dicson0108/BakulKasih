@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Regenerate the session ID before granting the demo administrator access.
 require_once __DIR__ . '/includes/auth.php';
 
 start_admin_session();

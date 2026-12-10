@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Check the admin session before loading private request data.
 require_once __DIR__ . '/includes/auth.php';
 require_admin();
 

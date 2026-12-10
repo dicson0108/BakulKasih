@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Redirect successful POSTs so refreshing the result cannot submit twice.
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/request_service.php';

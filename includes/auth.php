@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Protected pages use require_admin() for both access and no-store headers.
 require_once __DIR__ . '/config.php';
 
 function start_admin_session(): void

@@ -1,3 +1,4 @@
+/* The dashboard's wide request table scrolls inside its region on small screens. */
 .dashboard {
   padding-block: 52px 72px;
 }

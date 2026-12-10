@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Local XAMPP and demonstration account settings.
 const DB_HOST = '127.0.0.1';
 const DB_NAME = 'bakul_kasih';
 const DB_USER = 'root';

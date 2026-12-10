@@ -1,3 +1,4 @@
+// Core forms work without JavaScript; this handles optional UI feedback and mobile navigation.
 (() => {
   const announcement = 'This feature is not available in this version.';
   const status = document.getElementById('placeholder-status');

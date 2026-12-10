@@ -1,13 +1,10 @@
 <?php
 declare(strict_types=1);
 
+// Callers supply the title, page stylesheet, active navigation, and admin state.
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/functions.php';
 
-$pageTitle = $pageTitle ?? 'Bakul Kasih';
-$pageCss = $pageCss ?? null;
-$activeNav = $activeNav ?? '';
-$isAdmin = $isAdmin ?? false;
 $adminLabel = $isAdmin ? 'Admin Dashboard' : 'Admin Login';
 $adminPath = $isAdmin ? 'admin_dashboard.php' : 'admin_login.php';
 $adminNav = $isAdmin ? 'dashboard' : 'login';
@@ -23,16 +20,9 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <?php
-    $styleVersion = @filemtime(__DIR__ . '/../assets/css/style.css') ?: 1;
-    $scriptVersion = @filemtime(__DIR__ . '/../assets/js/site.js') ?: 1;
-    ?>
-    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/style.css?v=<?= $styleVersion ?>">
-    <?php if ($pageCss !== null): ?>
-    <?php $pageCssRel = ltrim($pageCss, '/'); $pageCssVersion = @filemtime(__DIR__ . '/../' . $pageCssRel) ?: 1; ?>
-    <link rel="stylesheet" href="<?= e(APP_BASE . '/' . $pageCssRel) ?>?v=<?= $pageCssVersion ?>">
-    <?php endif; ?>
-    <script src="<?= e(APP_BASE) ?>/assets/js/site.js?v=<?= $scriptVersion ?>" defer></script>
+    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= e(APP_BASE . '/' . $pageCss) ?>">
+    <script src="<?= e(APP_BASE) ?>/assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>

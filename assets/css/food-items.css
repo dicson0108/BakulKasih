@@ -1,3 +1,4 @@
+/* The mobile inventory table keeps its width inside a scrollable region. */
 .inventory-page {
   padding-top: 48px;
   padding-bottom: 48px;

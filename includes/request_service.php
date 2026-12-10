@@ -73,6 +73,7 @@ function save_request(PDO $pdo, array $values): ?bool
     try {
         $pdo->beginTransaction();
 
+        // The condition prevents concurrent requests from taking stock below zero.
         $update = $pdo->prepare(
             'UPDATE food_items
              SET quantity_available = quantity_available - :qty

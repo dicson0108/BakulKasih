@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Escape database and form text before placing it in HTML.
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');

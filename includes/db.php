@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Keep connection failures generic for users and log details on the server.
 require_once __DIR__ . '/config.php';
 
 set_exception_handler(static function (Throwable $exception): void {

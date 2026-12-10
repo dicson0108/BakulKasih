@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Read stock on every page request so accepted requests appear immediately.
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/db.php';
 

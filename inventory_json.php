@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// API_REQUEST makes shared database errors return JSON instead of HTML.
 define('API_REQUEST', true);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

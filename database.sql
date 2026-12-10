@@ -1,3 +1,4 @@
+-- Re-importing this script drops requests and resets stock to demo quantities.
 CREATE DATABASE IF NOT EXISTS bakul_kasih CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE bakul_kasih;
 

@@ -44,6 +44,7 @@
             <p>Community Food Pantry</p>
         </div>
     </div>
+    <!-- Announce unavailable actions to screen readers without interrupting navigation. -->
     <div id="placeholder-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </footer>
 </body>

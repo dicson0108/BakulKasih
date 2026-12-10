@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// CLI check uses in-memory SQLite and leaves local MySQL records untouched.
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
