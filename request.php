@@ -42,12 +42,14 @@ if ($isPost) {
 } else {
     $linkedItem = filter_input(INPUT_GET, 'item_id', FILTER_VALIDATE_INT);
     $cookieItem = filter_input(INPUT_COOKIE, $cookieName, FILTER_VALIDATE_INT);
+    // Only persist the cookie when the user explicitly selects an item via POST or ?item_id=.
     if ($linkedItem && find_food_item($pdo, $linkedItem) !== null) {
         $selectedItemId = $preferredItemId = $linkedItem;
     } elseif ($cookieItem && find_food_item($pdo, $cookieItem) !== null) {
         $selectedItemId = $cookieItem;
     }
 
+    // Consume the one-time flash message set before the 303 redirect.
     if (($_GET['success'] ?? null) === '1') {
         $success = $_SESSION['request_success'] ?? null;
         unset($_SESSION['request_success']);

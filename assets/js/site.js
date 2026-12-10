@@ -39,13 +39,15 @@
     dismiss.type = 'button';
     dismiss.className = 'placeholder-toast__dismiss';
     dismiss.setAttribute('aria-label', 'Dismiss notification');
-    dismiss.textContent = '×';
+    dismiss.textContent = 'x';
     dismiss.addEventListener('click', removeToast);
 
     toast.append(message, dismiss);
     document.body.append(toast);
+    // Move focus to the dismiss button only on keyboard activation (detail === 0).
     if (event.detail === 0) dismiss.focus();
 
+    // Clear and re-populate the live region after a short delay so repeated clicks re-announce.
     window.clearTimeout(announcementTimer);
     status.textContent = '';
     announcementTimer = window.setTimeout(() => {

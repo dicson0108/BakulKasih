@@ -1,8 +1,14 @@
 <?php
 declare(strict_types=1);
 
+// Server-side validation and atomic stock-decrementing persistence for food requests.
 require_once __DIR__ . '/functions.php';
 
+/**
+ * Validate raw request form input against stock and Malaysia (Asia/Kuala_Lumpur) pickup dates.
+ *
+ * @return array{errors: array<string, string>, values: array<string, mixed>, item: ?array<string, mixed>}
+ */
 function validate_request(PDO $pdo, array $input): array
 {
     $errors = [];
@@ -19,6 +25,7 @@ function validate_request(PDO $pdo, array $input): array
         $errors['contact_number'] = 'Enter a contact number with 10 or 11 digits.';
     }
 
+    // Strip leading zeros before FILTER_VALIDATE_INT so inputs like "05" parse as decimal 5.
     $positiveInteger = static function ($value): ?int {
         if ((!is_int($value) && !is_string($value)) || !preg_match('/\A[0-9]+\z/', (string) $value)) {
             return null;
@@ -46,6 +53,7 @@ function validate_request(PDO $pdo, array $input): array
         $errors['requested_quantity'] = 'The requested quantity exceeds the available stock.';
     }
 
+    // Enforce pickup dates strictly after today in Malaysia time, matching the UI guidelines.
     $timezone = new DateTimeZone('Asia/Kuala_Lumpur');
     $today = new DateTimeImmutable('today', $timezone);
     $date = is_string($pickupDate) && preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/', $pickupDate)

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 // Keep connection failures generic for users and log details on the server.
+// Shared PDO connection and global exception handler (returns JSON when API_REQUEST is defined).
 require_once __DIR__ . '/config.php';
 
 set_exception_handler(static function (Throwable $exception): void {
@@ -18,6 +19,7 @@ set_exception_handler(static function (Throwable $exception): void {
     echo 'An unexpected error occurred.';
 });
 
+// Reuse a single PDO connection per PHP request.
 function db(): PDO
 {
     static $connection = null;
