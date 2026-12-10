@@ -40,9 +40,17 @@
   padding: 12px 16px;
 }
 
+.inventory-table thead th {
+  text-align: center;
+}
+
 .inventory-table tbody th {
   font-size: 14px;
   font-weight: 600;
+}
+
+.inventory-table tbody td {
+  text-align: center;
 }
 
 .inventory-table tbody tr:last-child th {
@@ -59,11 +67,6 @@
 
 .inventory-table th:nth-child(3) {
   width: 20%;
-}
-
-.inventory-table th:last-child,
-.inventory-table__action {
-  text-align: right;
 }
 
 .inventory-table__action .button {

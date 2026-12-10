@@ -37,8 +37,9 @@
 .request-card__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 8px 16px;
+  gap: 12px 20px;
   margin-top: 16px;
 }
 

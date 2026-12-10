@@ -112,7 +112,7 @@ require __DIR__ . '/includes/header.php';
         <?php if ($errors !== [] || $saveError !== null): ?>
         <div class="feedback feedback--error request-card__feedback" role="alert">
             <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             </span>
             <div>
                 <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
@@ -144,6 +144,9 @@ require __DIR__ . '/includes/header.php';
 
         <form action="<?= e(APP_BASE) ?>/request.php" method="post" novalidate>
             <?php foreach ($fields as $field => [$label, $hint, $attributes]): ?>
+            <?php if ($field === 'requested_quantity'): ?>
+            <div class="form-row--two">
+            <?php endif; ?>
             <?php
             $error = $errors[$field] ?? null;
             $description = $field . ($error === null ? '-hint' : '-error');
@@ -166,6 +169,9 @@ require __DIR__ . '/includes/header.php';
                 <?php endif; ?>
                 <small id="<?= e($description) ?>" class="<?= $error === null ? 'form-hint' : 'field-error' ?>"><?= e($error ?? $hint) ?></small>
             </div>
+            <?php if ($field === 'pickup_date'): ?>
+            </div>
+            <?php endif; ?>
             <?php endforeach; ?>
 
             <div class="request-card__actions">
