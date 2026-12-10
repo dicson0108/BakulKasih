@@ -398,6 +398,18 @@ h3 {
   line-height: 20px;
 }
 
+.feedback__icon {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+}
+
 .feedback--success {
   background: var(--success-bg);
   color: var(--success);

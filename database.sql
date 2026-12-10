@@ -8,7 +8,7 @@ CREATE TABLE food_items (
     item_id INT AUTO_INCREMENT PRIMARY KEY,
     item_name VARCHAR(100) NOT NULL,
     quantity_available INT UNSIGNED NOT NULL
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE client_requests (
     request_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -18,7 +18,7 @@ CREATE TABLE client_requests (
     requested_quantity INT UNSIGNED NOT NULL,
     pickup_date DATE NOT NULL,
     CONSTRAINT fk_request_item FOREIGN KEY (item_id) REFERENCES food_items(item_id)
-);
+) ENGINE=InnoDB;
 
 INSERT INTO food_items (item_name, quantity_available) VALUES
     ('Rice', 20),

@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
 
     <?php if ($loginError !== null): ?>
     <div class="feedback feedback--error login-card__feedback" role="alert">
-        <span class="login-card__feedback-icon" aria-hidden="true">!</span>
+        <span class="feedback__icon login-card__feedback-icon" aria-hidden="true">!</span>
         <div>
             <strong>Could not log in</strong>
             <p><?= e($loginError) ?></p>

@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/db.php';
+
+start_admin_session();
 
 $items = db()->query(
     'SELECT item_id, item_name, quantity_available FROM food_items ORDER BY item_id'
@@ -10,7 +13,7 @@ $items = db()->query(
 $pageTitle = 'Food Items';
 $pageCss = 'assets/css/food-items.css';
 $activeNav = 'food';
-$isAdmin = false;
+$isAdmin = ($_SESSION['is_admin'] ?? false) === true;
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="inventory-page" aria-labelledby="inventory-title">

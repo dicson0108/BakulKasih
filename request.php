@@ -1,10 +1,11 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/request_service.php';
 
-session_start();
+start_admin_session();
 $isAdmin = ($_SESSION['is_admin'] ?? false) === true;
 $pdo = db();
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -89,7 +90,7 @@ require __DIR__ . '/includes/header.php';
 
     <?php if ($errors !== [] || $saveError !== null): ?>
     <div class="feedback feedback--error request-card__feedback" role="alert">
-        <span class="request-card__feedback-icon" aria-hidden="true">!</span>
+        <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">!</span>
         <div>
             <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
             <?php if ($saveError !== null): ?>
@@ -107,7 +108,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <?php elseif ($success !== null): ?>
     <div class="feedback feedback--success request-card__feedback" role="status">
-        <span class="request-card__feedback-icon" aria-hidden="true">✓</span>
+        <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">✓</span>
         <div>
             <strong>Request submitted</strong>
             <p>Your request for <?= e($success['item']) ?> (quantity <?= e($success['quantity']) ?>) was saved.</p>
