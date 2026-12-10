@@ -1,0 +1,87 @@
+.request-card {
+  width: min(100%, 560px);
+  margin: 12px auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.request-card h1 {
+  margin-bottom: 4px;
+}
+
+.request-card__intro {
+  margin-bottom: 12px;
+  color: var(--muted-on-surface);
+}
+
+.request-card__feedback {
+  margin-bottom: 12px;
+}
+
+.request-card__feedback p,
+.request-card__feedback ul {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.request-card__feedback a:hover,
+.request-card__feedback a:focus-visible,
+.request-card__feedback.feedback--success a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.request-card__feedback-icon {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  place-items: center;
+  margin-top: 2px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.request-card .form-field {
+  margin-bottom: 8px;
+}
+
+.request-card label {
+  margin-bottom: 4px;
+}
+
+.request-card input,
+.request-card select {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.request-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+
+.request-card__back {
+  gap: 8px;
+  padding-inline: 0;
+}
+
+.request-card__back:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 719px) {
+  .request-card {
+    margin-block: 24px;
+    padding: 16px;
+  }
+}
