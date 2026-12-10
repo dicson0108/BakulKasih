@@ -53,33 +53,34 @@
     dismissTimer = window.setTimeout(removeToast, 3000);
   });
   const navToggle = document.querySelector('.nav-toggle');
+  const navClose = document.querySelector('.nav-close');
   const siteNav = document.getElementById('site-nav');
 
   if (navToggle && siteNav) {
     const closeNav = () => {
       siteNav.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
       navToggle.setAttribute('aria-expanded', 'false');
     };
 
     navToggle.addEventListener('click', () => {
       const isOpen = siteNav.classList.toggle('is-open');
+      document.body.classList.toggle('nav-open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && navClose) navClose.focus();
     });
+
+    if (navClose) {
+      navClose.addEventListener('click', () => {
+        closeNav();
+        navToggle.focus();
+      });
+    }
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
         closeNav();
         navToggle.focus();
-      }
-    });
-
-    document.addEventListener('click', (event) => {
-      if (
-        siteNav.classList.contains('is-open') &&
-        event.target instanceof Element &&
-        !event.target.closest('.site-header')
-      ) {
-        closeNav();
       }
     });
   }

@@ -84,36 +84,36 @@ $pageCss = 'assets/css/request.css';
 $activeNav = 'request';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="split-card request-card" aria-labelledby="request-title">
-    <aside class="split-card__aside" aria-label="Pickup guidelines">
-        <div>
-            <span class="split-card__eyebrow">Client Pickup Request</span>
-            <h2>Request essential food items</h2>
-            <p>Select an available pantry item and choose a pickup date. Our team prepares each basket ahead of your visit.</p>
-        </div>
-        <ul class="split-card__highlights">
+<div class="split-page">
+    <aside class="split-page__aside" aria-label="Pickup guidelines">
+        <span class="split-page__eyebrow">Client Pickup Request</span>
+        <h2>Request essential food items</h2>
+        <p>Select an available pantry item and choose a pickup date. Our team prepares each basket ahead of your visit.</p>
+        <ul class="split-page__highlights">
             <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>One food item per request</span>
             </li>
             <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>Pickups scheduled from tomorrow onward</span>
             </li>
             <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>Live pantry stock updated on submit</span>
             </li>
         </ul>
     </aside>
 
-    <div class="split-card__panel">
+    <section class="split-page__card request-card" aria-labelledby="request-title">
         <h1 id="request-title">Request food</h1>
-        <p class="split-card__intro">Fill in your details to request a pantry item.</p>
+        <p class="split-page__intro">Fill in your details to request a pantry item.</p>
 
         <?php if ($errors !== [] || $saveError !== null): ?>
         <div class="feedback feedback--error request-card__feedback" role="alert">
-            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">!</span>
+            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            </span>
             <div>
                 <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
                 <?php if ($saveError !== null): ?>
@@ -131,7 +131,9 @@ require __DIR__ . '/includes/header.php';
         </div>
         <?php elseif ($success !== null): ?>
         <div class="feedback feedback--success request-card__feedback" role="status">
-            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">✓</span>
+            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
             <div>
                 <strong>Request submitted</strong>
                 <p>Your request for <?= e($success['item']) ?> (quantity <?= e($success['quantity']) ?>) was saved.</p>
@@ -168,9 +170,12 @@ require __DIR__ . '/includes/header.php';
 
             <div class="request-card__actions">
                 <button class="button button--primary" type="submit">Submit request</button>
-                <a class="button request-card__back" href="<?= e(APP_BASE) ?>/index.php"><span aria-hidden="true">←</span> Back to food items</a>
+                <a class="button request-card__back" href="<?= e(APP_BASE) ?>/index.php">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    <span>Back to food items</span>
+                </a>
             </div>
         </form>
-    </div>
-</section>
+    </section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -44,6 +44,12 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
         </a>
 
         <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+            <button class="nav-close" type="button" aria-label="Close navigation menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
             <div class="site-nav__links">
                 <a href="<?= e(APP_BASE) ?>/index.php"<?= $activeNav === 'food' ? ' aria-current="page"' : '' ?>>Food Items</a>
                 <a href="<?= e(APP_BASE) ?>/request.php"<?= $activeNav === 'request' ? ' aria-current="page"' : '' ?>>Request Food</a>
@@ -55,16 +61,16 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
         <div class="site-header__actions">
             <button class="lang-pill" type="button" data-placeholder-action aria-label="Switch language">EN / BM</button>
             <a class="profile-link" href="<?= e(APP_BASE . '/' . $adminPath) ?>" aria-label="<?= e($adminLabel) ?>"<?= $activeNav === $adminNav ? ' aria-current="page"' : '' ?>>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4"/>
-                    <path d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6"/>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
                 </svg>
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <line x1="4" y1="6" x2="20" y2="6"/>
-                    <line x1="4" y1="12" x2="20" y2="12"/>
-                    <line x1="4" y1="18" x2="20" y2="18"/>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" x2="20" y1="12" y2="12"/>
+                    <line x1="4" x2="20" y1="6" y2="6"/>
+                    <line x1="4" x2="20" y1="18" y2="18"/>
                 </svg>
             </button>
         </div>
