@@ -117,9 +117,13 @@
   width: 18.5%;
 }
 
-@media (max-width: 959px) {
+@media (width < 754px) {
   .dashboard__table--requests {
     min-width: 720px;
+  }
+
+  .table-scroll:has(.dashboard__table--requests) + .table-hint {
+    display: block;
   }
 }
 
