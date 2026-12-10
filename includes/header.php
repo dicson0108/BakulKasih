@@ -23,7 +23,7 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/main.css">
+    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/style.css">
     <?php if ($pageCss !== null): ?>
     <link rel="stylesheet" href="<?= e(APP_BASE . '/' . ltrim($pageCss, '/')) ?>">
     <?php endif; ?>
@@ -34,21 +34,35 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
 <header class="site-header">
     <div class="site-header__inner container">
         <a class="brand" href="<?= e(APP_BASE) ?>/index.php" aria-label="Bakul Kasih — Food Items">
-            <span class="brand__mark"><img src="<?= e(APP_BASE) ?>/assets/logo.png" width="64" height="64" alt="" fetchpriority="high"></span>
+            <span class="brand__mark"><img src="<?= e(APP_BASE) ?>/assets/logo.png" width="48" height="48" alt="" fetchpriority="high"></span>
             <span class="brand__wordmark" translate="no"><strong>Bakul Kasih</strong><span>Community Food Pantry</span></span>
         </a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <div class="site-nav__primary">
+
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+            <div class="site-nav__links">
                 <a href="<?= e(APP_BASE) ?>/index.php"<?= $activeNav === 'food' ? ' aria-current="page"' : '' ?>>Food Items</a>
                 <a href="<?= e(APP_BASE) ?>/request.php"<?= $activeNav === 'request' ? ' aria-current="page"' : '' ?>>Request Food</a>
-                <a href="<?= e(APP_BASE . '/' . $adminPath) ?>"<?= $activeNav === $adminNav ? ' aria-current="page"' : '' ?>><?= e($adminLabel) ?></a>
-            </div>
-            <div class="site-nav__utility">
                 <button type="button" data-placeholder-action>About</button>
                 <button type="button" data-placeholder-action>Contact</button>
-                <button type="button" data-placeholder-action>EN/BM</button>
             </div>
         </nav>
+
+        <div class="site-header__actions">
+            <button class="lang-pill" type="button" data-placeholder-action aria-label="Switch language">EN / BM</button>
+            <a class="profile-link" href="<?= e(APP_BASE . '/' . $adminPath) ?>" aria-label="<?= e($adminLabel) ?>"<?= $activeNav === $adminNav ? ' aria-current="page"' : '' ?>>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6"/>
+                </svg>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                </svg>
+            </button>
+        </div>
     </div>
 </header>
 <main id="main-content" class="site-main container">

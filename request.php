@@ -84,69 +84,93 @@ $pageCss = 'assets/css/request.css';
 $activeNav = 'request';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="request-card" aria-labelledby="request-title">
-    <h1 id="request-title">Request food</h1>
-    <p class="request-card__intro">Fill in your details to request a pantry item.</p>
-
-    <?php if ($errors !== [] || $saveError !== null): ?>
-    <div class="feedback feedback--error request-card__feedback" role="alert">
-        <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">!</span>
+<section class="split-card request-card" aria-labelledby="request-title">
+    <aside class="split-card__aside" aria-label="Pickup guidelines">
         <div>
-            <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
-            <?php if ($saveError !== null): ?>
-            <p><?= e($saveError) ?></p>
-            <?php elseif (count($errors) === 1): ?>
-            <p><a href="#<?= e($firstInvalid) ?>"><?= e($errors[$firstInvalid]) ?></a></p>
-            <?php else: ?>
-            <ul>
-                <?php foreach ($errors as $field => $error): ?>
-                <li><a href="#<?= e($field) ?>"><?= e($error) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
+            <span class="split-card__eyebrow">Client Pickup Request</span>
+            <h2>Request essential food items</h2>
+            <p>Select an available pantry item and choose a pickup date. Our team prepares each basket ahead of your visit.</p>
         </div>
-    </div>
-    <?php elseif ($success !== null): ?>
-    <div class="feedback feedback--success request-card__feedback" role="status">
-        <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">✓</span>
-        <div>
-            <strong>Request submitted</strong>
-            <p>Your request for <?= e($success['item']) ?> (quantity <?= e($success['quantity']) ?>) was saved.</p>
-            <p><a href="<?= e(APP_BASE) ?>/index.php">View updated food items</a></p>
-        </div>
-    </div>
-    <?php endif; ?>
+        <ul class="split-card__highlights">
+            <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>One food item per request</span>
+            </li>
+            <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pickups scheduled from tomorrow onward</span>
+            </li>
+            <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Live pantry stock updated on submit</span>
+            </li>
+        </ul>
+    </aside>
 
-    <form action="<?= e(APP_BASE) ?>/request.php" method="post" novalidate>
-        <?php foreach ($fields as $field => [$label, $hint, $attributes]): ?>
-        <?php
-        $error = $errors[$field] ?? null;
-        $description = $field . ($error === null ? '-hint' : '-error');
-        $value = is_string($values[$field] ?? null) ? $values[$field] : '';
-        ?>
-        <div class="form-field">
-            <label for="<?= e($field) ?>"><?= e($label) ?></label>
-            <?php if ($field === 'item_id'): ?>
-            <select id="<?= e($field) ?>" name="<?= e($field) ?>" required aria-describedby="<?= e($description) ?>"<?= $error !== null ? ' aria-invalid="true"' : '' ?><?= $field === $firstInvalid ? ' autofocus' : '' ?>>
-                <option value="">Choose a food item</option>
-                <?php foreach ($items as $itemId => $item): ?>
-                <?php $quantity = (int) $item['quantity_available']; ?>
-                <option value="<?= (int) $itemId ?>"<?= $selectedItemId === (int) $itemId ? ' selected' : '' ?>>
-                    <?= e($item['item_name']) ?> (<?= $quantity ?> available<?= $quantity === 0 ? ' · Out of stock' : '' ?>)
-                </option>
-                <?php endforeach; ?>
-            </select>
-            <?php else: ?>
-            <input id="<?= e($field) ?>" name="<?= e($field) ?>" <?= $attributes ?> value="<?= e($value) ?>" required aria-describedby="<?= e($description) ?>"<?= $error !== null ? ' aria-invalid="true"' : '' ?><?= $field === $firstInvalid ? ' autofocus' : '' ?>>
-            <?php endif; ?>
-            <small id="<?= e($description) ?>" class="<?= $error === null ? 'form-hint' : 'field-error' ?>"><?= e($error ?? $hint) ?></small>
-        </div>
-        <?php endforeach; ?>
+    <div class="split-card__panel">
+        <h1 id="request-title">Request food</h1>
+        <p class="split-card__intro">Fill in your details to request a pantry item.</p>
 
-        <div class="request-card__actions">
-            <button class="button button--primary" type="submit">Submit request</button>
-            <a class="button request-card__back" href="<?= e(APP_BASE) ?>/index.php"><span aria-hidden="true">←</span> Back to food items</a>
+        <?php if ($errors !== [] || $saveError !== null): ?>
+        <div class="feedback feedback--error request-card__feedback" role="alert">
+            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">!</span>
+            <div>
+                <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
+                <?php if ($saveError !== null): ?>
+                <p><?= e($saveError) ?></p>
+                <?php elseif (count($errors) === 1): ?>
+                <p><a href="#<?= e($firstInvalid) ?>"><?= e($errors[$firstInvalid]) ?></a></p>
+                <?php else: ?>
+                <ul>
+                    <?php foreach ($errors as $field => $error): ?>
+                    <li><a href="#<?= e($field) ?>"><?= e($error) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php endif; ?>
+            </div>
         </div>
-    </form>
+        <?php elseif ($success !== null): ?>
+        <div class="feedback feedback--success request-card__feedback" role="status">
+            <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">✓</span>
+            <div>
+                <strong>Request submitted</strong>
+                <p>Your request for <?= e($success['item']) ?> (quantity <?= e($success['quantity']) ?>) was saved.</p>
+                <p><a href="<?= e(APP_BASE) ?>/index.php">View updated food items</a></p>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <form action="<?= e(APP_BASE) ?>/request.php" method="post" novalidate>
+            <?php foreach ($fields as $field => [$label, $hint, $attributes]): ?>
+            <?php
+            $error = $errors[$field] ?? null;
+            $description = $field . ($error === null ? '-hint' : '-error');
+            $value = is_string($values[$field] ?? null) ? $values[$field] : '';
+            ?>
+            <div class="form-field">
+                <label for="<?= e($field) ?>"><?= e($label) ?></label>
+                <?php if ($field === 'item_id'): ?>
+                <select id="<?= e($field) ?>" name="<?= e($field) ?>" required aria-describedby="<?= e($description) ?>"<?= $error !== null ? ' aria-invalid="true"' : '' ?><?= $field === $firstInvalid ? ' autofocus' : '' ?>>
+                    <option value="">Choose a food item</option>
+                    <?php foreach ($items as $itemId => $item): ?>
+                    <?php $quantity = (int) $item['quantity_available']; ?>
+                    <option value="<?= (int) $itemId ?>"<?= $selectedItemId === (int) $itemId ? ' selected' : '' ?>>
+                        <?= e($item['item_name']) ?> (<?= $quantity ?> available<?= $quantity === 0 ? ' · Out of stock' : '' ?>)
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+                <?php else: ?>
+                <input id="<?= e($field) ?>" name="<?= e($field) ?>" <?= $attributes ?> value="<?= e($value) ?>" required aria-describedby="<?= e($description) ?>"<?= $error !== null ? ' aria-invalid="true"' : '' ?><?= $field === $firstInvalid ? ' autofocus' : '' ?>>
+                <?php endif; ?>
+                <small id="<?= e($description) ?>" class="<?= $error === null ? 'form-hint' : 'field-error' ?>"><?= e($error ?? $hint) ?></small>
+            </div>
+            <?php endforeach; ?>
+
+            <div class="request-card__actions">
+                <button class="button button--primary" type="submit">Submit request</button>
+                <a class="button request-card__back" href="<?= e(APP_BASE) ?>/index.php"><span aria-hidden="true">←</span> Back to food items</a>
+            </div>
+        </form>
+    </div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>
