@@ -112,7 +112,7 @@ require __DIR__ . '/includes/header.php';
         <?php if ($errors !== [] || $saveError !== null): ?>
         <div class="feedback feedback--error request-card__feedback" role="alert">
             <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             </span>
             <div>
                 <strong><?= $saveError === null ? 'Check your request' : 'We couldn’t save your request' ?></strong>
@@ -132,7 +132,7 @@ require __DIR__ . '/includes/header.php';
         <?php elseif ($success !== null): ?>
         <div class="feedback feedback--success request-card__feedback" role="status">
             <span class="feedback__icon request-card__feedback-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
             <div>
                 <strong>Request submitted</strong>

@@ -565,8 +565,6 @@ h3 {
   height: 28px;
   flex: none;
   place-items: center;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
 }
 
 .feedback--success {
@@ -658,10 +656,22 @@ h3 {
   background: var(--surface);
 }
 
+.data-table thead th {
+  text-align: center;
+}
+
 .data-table th {
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
+}
+
+.data-table tbody th {
+  text-align: left;
+}
+
+.data-table tbody td {
+  text-align: center;
 }
 
 .data-table tbody tr:last-child td {
@@ -818,10 +828,8 @@ h3 {
   gap: 8px;
   padding: 4px 6px 4px 20px;
   transform: translateX(-50%);
-  border: 1px solid var(--ink);
   border-radius: 999px;
-  background: rgb(15 23 42 / 84%);
-  backdrop-filter: blur(8px);
+  background: rgb(27 58 91 / 78%);
   color: #FFFFFF;
   box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
   font-size: 14px;
