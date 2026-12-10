@@ -11,19 +11,23 @@ if (($_SESSION['is_admin'] ?? false) === true) {
     exit;
 }
 
-$loginFailed = false;
+$loginError = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
     if (is_string($password) && password_verify($password, ADMIN_PASSWORD_HASH) && $username === ADMIN_USERNAME) {
-        session_regenerate_id(true);
-        $_SESSION['is_admin'] = true;
-        header('Location: ' . APP_BASE . '/admin_dashboard.php', true, 303);
-        exit;
-    }
+        if (@session_regenerate_id(true)) {
+            $_SESSION['is_admin'] = true;
+            header('Location: ' . APP_BASE . '/admin_dashboard.php', true, 303);
+            exit;
+        }
 
-    $loginFailed = true;
+        http_response_code(503);
+        $loginError = 'Login is temporarily unavailable. Please try again.';
+    } else {
+        $loginError = 'Check your username and password and try again.';
+    }
 }
 
 $pageTitle = 'Administrator login';
@@ -36,12 +40,12 @@ require __DIR__ . '/includes/header.php';
     <h1 id="login-title">Administrator login</h1>
     <p class="login-card__intro">Sign in to manage pantry requests.</p>
 
-    <?php if ($loginFailed): ?>
+    <?php if ($loginError !== null): ?>
     <div class="feedback feedback--error login-card__feedback" role="alert">
         <span class="login-card__feedback-icon" aria-hidden="true">!</span>
         <div>
             <strong>Could not log in</strong>
-            <p>Check your username and password and try again.</p>
+            <p><?= e($loginError) ?></p>
         </div>
     </div>
     <?php endif; ?>
