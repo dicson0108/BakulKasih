@@ -23,11 +23,16 @@ $adminNav = $isAdmin ? 'dashboard' : 'login';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/style.css">
+    <?php
+    $styleVersion = @filemtime(__DIR__ . '/../assets/css/style.css') ?: 1;
+    $scriptVersion = @filemtime(__DIR__ . '/../assets/js/site.js') ?: 1;
+    ?>
+    <link rel="stylesheet" href="<?= e(APP_BASE) ?>/assets/css/style.css?v=<?= $styleVersion ?>">
     <?php if ($pageCss !== null): ?>
-    <link rel="stylesheet" href="<?= e(APP_BASE . '/' . ltrim($pageCss, '/')) ?>">
+    <?php $pageCssRel = ltrim($pageCss, '/'); $pageCssVersion = @filemtime(__DIR__ . '/../' . $pageCssRel) ?: 1; ?>
+    <link rel="stylesheet" href="<?= e(APP_BASE . '/' . $pageCssRel) ?>?v=<?= $pageCssVersion ?>">
     <?php endif; ?>
-    <script src="<?= e(APP_BASE) ?>/assets/js/site.js" defer></script>
+    <script src="<?= e(APP_BASE) ?>/assets/js/site.js?v=<?= $scriptVersion ?>" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
