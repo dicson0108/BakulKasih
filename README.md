@@ -28,8 +28,8 @@ Start with freshly seeded data and run T1–T4 in order. Use tomorrow’s date i
 
 | Test | Steps | Expected result |
 | --- | --- | --- |
-| T1 · Valid request | On Food Items, choose **Request** for Rice. Enter `Aina Demo`, `0123456789`, quantity `2` and tomorrow’s pickup date. Submit. | Confirmation identifies Rice and quantity 2. Food Items shows Rice at 18. The admin dashboard shows one request for Aina Demo. |
-| T2 · Excess stock | Request Rice again with the same name, phone and pickup date, and quantity `19`. Submit. | The quantity field explains that the request exceeds available stock. Rice stays at 18 and the dashboard still shows one request. |
+| T1 · Valid request | On Food Items, choose **Request** for Rice. Enter `Aina Demo`, `0123456789`, quantity `2` and tomorrow’s pickup date. Submit. | Confirmation identifies Rice and quantity 2. Food Items shows Rice at 54. The admin dashboard shows one request for Aina Demo. |
+| T2 · Excess stock | Request Rice again with the same name, phone and pickup date, and quantity `55`. Submit. | The quantity field explains that the request exceeds available stock. Rice stays at 54 and the dashboard still shows one request. |
 | T3 · Protected dashboard | Open a fresh private browser window and paste the Admin Dashboard URL from the table. | The browser opens Admin Login. Request records are hidden until you sign in. |
 | T4 · Remembered item | In the same browser window, open Food Items and choose **Request** for Cooking Oil. Leave via **Food Items**, then return via the **Request Food** navigation link. | Cooking Oil is selected again. The browser’s cookie storage shows `bakul_kasih_item` for the path `/BakulKasih`. |
 
@@ -37,4 +37,4 @@ Start with freshly seeded data and run T1–T4 in order. Use tomorrow’s date i
 
 Open the Inventory JSON URL, press **F12**, select **Network** and reload the page. Select the **inventory_json.php** request and open **Headers → Response Headers**. Check that `Content-Type` is `application/json; charset=utf-8` and `Cache-Control` is `no-store`. In **Response**, find Rice and verify that its quantity matches Food Items.
 
-To reset the sample data, follow the import step again after reviewing the reset warning. Verify that Rice is back at 20 and the dashboard shows no requests.
+To reset the sample data, follow the import step again after reviewing the reset warning. Verify that Rice is back at 56 and the dashboard shows no requests.

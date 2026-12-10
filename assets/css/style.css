@@ -730,7 +730,7 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-.split-page__aside > p {
+.split-page__aside>p {
   max-width: 44ch;
   margin-bottom: 24px;
   color: var(--muted-on-surface);
@@ -828,9 +828,9 @@ h3 {
   gap: 8px;
   padding: 4px 6px 4px 20px;
   transform: translateX(-50%);
-  border: 1px solid var(--primary);
+  border: 1.5px solid var(--primary);
   border-radius: 999px;
-  background: rgb(27 58 91 / 84%);
+  background: rgb(27 58 91 / 90%);
   color: #FFFFFF;
   box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
   font-size: 14px;
