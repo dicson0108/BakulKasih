@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
     <?php if ($items === []): ?>
     <p class="inventory-page__empty">No food items are available right now.</p>
     <?php else: ?>
-    <div class="table-scroll inventory-page__table" tabindex="0" role="region" aria-label="Food items table">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Food items table">
         <table class="data-table inventory-table">
             <thead>
                 <tr>

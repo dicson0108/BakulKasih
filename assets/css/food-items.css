@@ -31,10 +31,6 @@
   color: var(--muted);
 }
 
-.inventory-page__table {
-  width: 100%;
-}
-
 .inventory-table th,
 .inventory-table td {
   padding: 12px 16px;
@@ -92,10 +88,6 @@
 
   .inventory-table {
     width: 752px;
-  }
-
-  .inventory-table td {
-    padding: 12px 16px;
   }
 
   .inventory-table th {
