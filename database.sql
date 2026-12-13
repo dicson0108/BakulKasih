@@ -22,8 +22,8 @@ CREATE TABLE client_requests (
 ) ENGINE=InnoDB;
 
 INSERT INTO food_items (item_name, quantity_available) VALUES
-    ('Rice', 56),
-    ('Cooking Oil', 53),
+    ('Rice', 20),
+    ('Cooking Oil', 10),
     ('Canned Sardines', 4),
-    ('Instant Noodles', 70),
+    ('Instant Noodles', 15),
     ('Milk Powder', 0);
